@@ -1,0 +1,613 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "readLines": "cr:readLines",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sdVersion": "cr:sdVersion",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "unArchive": "cr:unArchive",
+    "value": "cr:value"
+  },
+  "@type": "sc:Dataset",
+  "name": "CC-MAIN-2015-06",
+  "description": "The Common Crawl crawl archive for January 2015. The data was crawled between 2015-01-25 and 2015-02-02.",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "citeAs": "https://commoncrawl.org/",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "Common Crawl Foundation",
+    "url": "https://commoncrawl.org/"
+  },
+  "datePublished": "2015-02-02T03:07:58Z",
+  "license": "https://commoncrawl.org/terms-of-use",
+  "sdVersion": "1.0.0",
+  "temporalCoverage": "2015-01-25T03:43:18Z/2015-02-02T03:07:58Z",
+  "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2015-06/index.html",
+  "version": "1.0.0",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "warc.paths.gz",
+      "description": "Gzipped text file listing the relative paths to all WARC files in this crawl. Each line is one path, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+      "contentSize": "77.99 KiB",
+      "contentUrl": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2015-06/warc.paths.gz",
+      "encodingFormat": "application/gzip",
+      "sha256": "c71f7ea4ecf63cedd1bf05aa90ab4bd7118819e4112f66271d584f7a3c4e847d"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "warc-files",
+      "description": "The set of WARC files containing raw crawl data: HTTP request/response pairs including headers and page content.",
+      "containedIn": {
+        "fileObject": {
+          "@id": "warc.paths.gz"
+        },
+        "transform": {
+          "readLines": true,
+          "unArchive": true
+        }
+      },
+      "contentSize": "27.91 TiB",
+      "encodingFormat": "application/warc",
+      "includes": "*.warc.gz"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "wat.paths.gz",
+      "description": "Gzipped text file listing the relative paths to all WAT (metadata) files in this crawl. Each line is one path, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+      "contentSize": "76.16 KiB",
+      "contentUrl": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2015-06/wat.paths.gz",
+      "encodingFormat": "application/gzip",
+      "sha256": "5bf012aa86060b38400e5b69eab55c0c0910b9f1545f7b156edc5fff3985eb95"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "wat-files",
+      "description": "The set of WAT files containing metadata extracted from the WARC records, such as HTTP headers and HTML metadata.",
+      "containedIn": {
+        "fileObject": {
+          "@id": "wat.paths.gz"
+        },
+        "transform": {
+          "readLines": true,
+          "unArchive": true
+        }
+      },
+      "contentSize": "9.09 TiB",
+      "encodingFormat": "application/warc",
+      "includes": "*.warc.wat.gz"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "wet.paths.gz",
+      "description": "Gzipped text file listing the relative paths to all WET (extracted text) files in this crawl. Each line is one path, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+      "contentSize": "76.16 KiB",
+      "contentUrl": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2015-06/wet.paths.gz",
+      "encodingFormat": "application/gzip",
+      "sha256": "2f5923bc51dd9f9593c49b20a0e8e8f0ee92492a72239b3bb97e00a26e30373e"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "wet-files",
+      "description": "The set of WET files containing plain text extracted from the crawled pages, stripped of HTML markup.",
+      "containedIn": {
+        "fileObject": {
+          "@id": "wet.paths.gz"
+        },
+        "transform": {
+          "readLines": true,
+          "unArchive": true
+        }
+      },
+      "contentSize": "3.21 TiB",
+      "encodingFormat": "application/warc",
+      "includes": "*.warc.wet.gz"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cc-index.paths.gz",
+      "description": "Gzipped text file listing the relative paths to all URL index files in a sharded gzipped format (CDXJ), and to the index's cluster index and metadata. Each line is one path, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+      "contentSize": "846 B",
+      "contentUrl": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2015-06/cc-index.paths.gz",
+      "encodingFormat": "application/gzip",
+      "sha256": "9bf7e5e84d92731a5bee06f7c5db5240ce63df6315411ead8b4e9302748ea476"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "cc-index-files",
+      "description": "The set of URL index files for looking up individual captures by URL, in a sharded gzipped format (CDXJ).",
+      "containedIn": {
+        "fileObject": {
+          "@id": "cc-index.paths.gz"
+        },
+        "transform": {
+          "readLines": true,
+          "unArchive": true
+        }
+      },
+      "contentSize": "0.11 TiB",
+      "encodingFormat": "application/gzip",
+      "includes": "*/indexes/cdx-*.gz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "cc-index-cluster-file",
+      "description": "The cluster index of the CDXJ URL index, a single file: a secondary index over its shards, with one line per compressed block of index lines, and no header: the block's first SURT key and timestamp, separated by a space, its shard file, the block's byte offset and length in that file, and the block's number, separated by tabs.",
+      "containedIn": {
+        "fileObject": {
+          "@id": "cc-index.paths.gz"
+        },
+        "transform": {
+          "readLines": true,
+          "unArchive": true
+        }
+      },
+      "contentSize": "73.93 MiB",
+      "encodingFormat": "text/tab-separated-values",
+      "includes": "*/indexes/cluster.idx"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "cc-index-metadata-file",
+      "description": "The metadata of the CDXJ URL index, a single file: the index collection's title, in YAML.",
+      "containedIn": {
+        "fileObject": {
+          "@id": "cc-index.paths.gz"
+        },
+        "transform": {
+          "readLines": true,
+          "unArchive": true
+        }
+      },
+      "contentSize": "63 B",
+      "encodingFormat": "application/yaml",
+      "includes": "*/metadata.yaml"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cc-index-table.paths.gz",
+      "description": "Gzipped text file listing the relative paths to all URL index files in a columnar format (Apache Parquet). Each line is one path, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+      "contentSize": "955 B",
+      "contentUrl": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2015-06/cc-index-table.paths.gz",
+      "encodingFormat": "application/gzip",
+      "sha256": "be9f95a70b0594056f232b06c3d5c9e4e4e72cd8160b56f09f37db1de1f31ade"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "cc-index-table-files",
+      "description": "The set of URL index files for looking up individual captures by URL, in a columnar format (Apache Parquet).",
+      "containedIn": {
+        "fileObject": {
+          "@id": "cc-index-table.paths.gz"
+        },
+        "transform": {
+          "readLines": true,
+          "unArchive": true
+        }
+      },
+      "contentSize": "0.12 TiB",
+      "encodingFormat": "application/x-parquet",
+      "includes": "*.parquet"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "domains-top-1000.csv.gz",
+      "description": "Gzipped CSV file listing the top 1000 domains by page count in this crawl.",
+      "contentSize": "9.50 KiB",
+      "contentUrl": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2015-06/domains-top-1000.csv.gz",
+      "encodingFormat": [
+        "text/csv",
+        "application/gzip"
+      ],
+      "sha256": "302e5514e0cb7d689bce6cc903acfee1bccb80cf2ca80d4b916be7ec83ed9f21"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "warc-file-list",
+      "description": "Inventory of all WARC files in this crawl.",
+      "examples": [
+        {
+          "warc-file-list/path": "crawl-data/CC-MAIN-1970-01/segments/0000000000000.00/warc/CC-MAIN-19700101000000-00000-ip-10-0-0-1.ec2.internal.warc.gz"
+        },
+        {
+          "warc-file-list/path": "crawl-data/CC-MAIN-1970-01/segments/0000000000000.00/warc/CC-MAIN-19700101000000-00001-ip-10-0-0-1.ec2.internal.warc.gz"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "warc-file-list/path",
+          "name": "path",
+          "description": "Path of the file, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "warc-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "wat-file-list",
+      "description": "Inventory of all WAT metadata files in this crawl.",
+      "examples": [
+        {
+          "wat-file-list/path": "crawl-data/CC-MAIN-1970-01/segments/0000000000000.00/wat/CC-MAIN-19700101000000-00000-ip-10-0-0-1.ec2.internal.warc.wat.gz"
+        },
+        {
+          "wat-file-list/path": "crawl-data/CC-MAIN-1970-01/segments/0000000000000.00/wat/CC-MAIN-19700101000000-00001-ip-10-0-0-1.ec2.internal.warc.wat.gz"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "wat-file-list/path",
+          "name": "path",
+          "description": "Path of the file, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "wat-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "wet-file-list",
+      "description": "Inventory of all WET plain text files in this crawl.",
+      "examples": [
+        {
+          "wet-file-list/path": "crawl-data/CC-MAIN-1970-01/segments/0000000000000.00/wet/CC-MAIN-19700101000000-00000-ip-10-0-0-1.ec2.internal.warc.wet.gz"
+        },
+        {
+          "wet-file-list/path": "crawl-data/CC-MAIN-1970-01/segments/0000000000000.00/wet/CC-MAIN-19700101000000-00001-ip-10-0-0-1.ec2.internal.warc.wet.gz"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "wet-file-list/path",
+          "name": "path",
+          "description": "Path of the file, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "wet-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cc-index-file-list",
+      "description": "Inventory of all URL index files in this crawl in a sharded gzipped format (CDXJ).",
+      "examples": [
+        {
+          "cc-index-file-list/path": "cc-index/collections/CC-MAIN-1970-01/indexes/cdx-00000.gz"
+        },
+        {
+          "cc-index-file-list/path": "cc-index/collections/CC-MAIN-1970-01/indexes/cdx-00001.gz"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-file-list/path",
+          "name": "path",
+          "description": "Path of the file, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cc-index-cluster-records",
+      "description": "The blocks of the CDXJ URL index, one record per line of its cluster index.",
+      "examples": [
+        {
+          "cc-index-cluster-records/block_number": 1,
+          "cc-index-cluster-records/length": 250000,
+          "cc-index-cluster-records/offset": 0,
+          "cc-index-cluster-records/shard": "cdx-00000.gz",
+          "cc-index-cluster-records/surt_key": "org,example)/",
+          "cc-index-cluster-records/timestamp": "19700101000000"
+        },
+        {
+          "cc-index-cluster-records/block_number": 2,
+          "cc-index-cluster-records/length": 250000,
+          "cc-index-cluster-records/offset": 250000,
+          "cc-index-cluster-records/shard": "cdx-00000.gz",
+          "cc-index-cluster-records/surt_key": "org,example)/page",
+          "cc-index-cluster-records/timestamp": "19700101000001"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-cluster-records/surt_key",
+          "name": "surt_key",
+          "description": "The SURT key of the block's first index line.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-cluster-file"
+            },
+            "extract": {
+              "fileProperty": "lines"
+            },
+            "transform": {
+              "regex": "^([^ ]*) [0-9]{14}\\t"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-cluster-records/timestamp",
+          "name": "timestamp",
+          "description": "The timestamp of the block's first index line, as 14 digits: year, month, day, hour, minute and second.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-cluster-file"
+            },
+            "extract": {
+              "fileProperty": "lines"
+            },
+            "transform": {
+              "regex": "^[^ ]* ([0-9]{14})\\t"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-cluster-records/shard",
+          "name": "shard",
+          "description": "The file name of the shard holding the block, eg. cdx-00000.gz.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-cluster-file"
+            },
+            "extract": {
+              "fileProperty": "lines"
+            },
+            "transform": {
+              "regex": "^[^\\t]*\\t([^\\t]*)\\t"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-cluster-records/offset",
+          "name": "offset",
+          "description": "The block's byte offset in its shard.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-cluster-file"
+            },
+            "extract": {
+              "fileProperty": "lines"
+            },
+            "transform": {
+              "regex": "^[^\\t]*\\t[^\\t]*\\t([0-9]+)\\t"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-cluster-records/length",
+          "name": "length",
+          "description": "The block's length in bytes.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-cluster-file"
+            },
+            "extract": {
+              "fileProperty": "lines"
+            },
+            "transform": {
+              "regex": "^[^\\t]*\\t[^\\t]*\\t[^\\t]*\\t([0-9]+)\\t"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-cluster-records/block_number",
+          "name": "block_number",
+          "description": "The block's number: counting up by one within its shard, and on into the next shard, though in some crawls with a gap before each shard's first block.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-cluster-file"
+            },
+            "extract": {
+              "fileProperty": "lines"
+            },
+            "transform": {
+              "regex": "^[^\\t]*\\t[^\\t]*\\t[^\\t]*\\t[^\\t]*\\t([0-9]+)$"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cc-index-metadata-records",
+      "description": "The metadata of the CDXJ URL index.",
+      "examples": [
+        {
+          "cc-index-metadata-records/title": "January 1970 Index"
+        },
+        {
+          "cc-index-metadata-records/title": "January/February 1970 Index"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-metadata-records/title",
+          "name": "title",
+          "description": "The collection's title, e.g. 'January 1970 Index' - usually the month and year the collection has been crawled, but also 'Summer 1970 Index' or 'January/February 1970 Index', in case the data has been collected not within a single month.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-metadata-file"
+            },
+            "extract": {
+              "fileProperty": "content"
+            },
+            "transform": {
+              "regex": "^title: '?([^'\\n]*)'?"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cc-index-table-file-list",
+      "description": "Inventory of all URL index files in this crawl in a columnar format (Apache Parquet).",
+      "examples": [
+        {
+          "cc-index-table-file-list/path": "cc-index/table/cc-main/warc/crawl=CC-MAIN-1970-01/subset=warc/part-00000-00000000-0000-0000-0000-000000000000.c000.gz.parquet"
+        },
+        {
+          "cc-index-table-file-list/path": "cc-index/table/cc-main/warc/crawl=CC-MAIN-1970-01/subset=warc/part-00001-00000000-0000-0000-0000-000000000000.c000.gz.parquet"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cc-index-table-file-list/path",
+          "name": "path",
+          "description": "Path of the file, relative to s3://commoncrawl/ or https://data.commoncrawl.org/.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "cc-index-table-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "domains-top-1000-records",
+      "description": "Top 1000 domains by page count in this crawl.",
+      "examples": [
+        {
+          "domains-top-1000-records/domain": "example.com",
+          "domains-top-1000-records/pages": 2000
+        },
+        {
+          "domains-top-1000-records/domain": "example.org",
+          "domains-top-1000-records/pages": 1000
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "domains-top-1000-records/domain",
+          "name": "domain",
+          "description": "The registered domain name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "domains-top-1000.csv.gz"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "domains-top-1000-records/pages",
+          "name": "pages",
+          "description": "Number of pages crawled from the domain.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "domains-top-1000.csv.gz"
+            },
+            "extract": {
+              "column": "pages"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
