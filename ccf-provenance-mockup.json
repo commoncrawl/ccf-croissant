@@ -1,0 +1,84 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "readLines": "cr:readLines",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sdVersion": "cr:sdVersion",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "unArchive": "cr:unArchive",
+    "value": "cr:value"
+  },
+  "@type": "sc:Dataset",
+  "name": "provenance-mockup",
+  "description": "Provenance mockup example for citing Common Crawl datasets",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "citeAs": "https://commoncrawl.org/",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "Common Crawl Foundation",
+    "url": "https://commoncrawl.org/"
+  },
+  "datePublished": "1970-01-31T23:59:59Z",
+  "license": "https://commoncrawl.org/terms-of-use",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "sc:Dataset",
+      "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2025-43/index.html"
+    },
+    {
+      "@type": "sc:Dataset",
+      "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2025-47/index.html"
+    },
+    {
+      "@type": "sc:Dataset",
+      "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2025-51/index.html"
+    }
+  ],
+  "sdVersion": "1.0.0",
+  "temporalCoverage": "1970-01-01T00:00:00Z/1970-01-31T23:59:59Z",
+  "url": "https://www.example.org/provenance-example/",
+  "version": "1.0.0"
+}
